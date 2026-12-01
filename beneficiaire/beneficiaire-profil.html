@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solidarité - Mon profil</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="beneficiaire.css">
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+    <header class="topbar beneficiary-topbar">
+        <a href="beneficiaire-accueil.html" class="topbar-brand">
+            solidarité
+            <small>Pour une communauté plus solidaire</small>
+        </a>
+
+        <div class="profile">
+            <div class="avatar">A</div>
+            <div class="profile-copy">
+                <strong id="profile-name">Bénéficiaire</strong>
+                <span>solidarité</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar beneficiary-sidebar">
+            <p class="sidebar-label">MENU</p>
+            <nav class="navigation">
+                <a class="nav-link" href="beneficiaire-accueil.html">Accueil</a>
+                <a class="nav-link" href="beneficiaire-aides.html">Mes aides</a>
+                <a class="nav-link active" href="beneficiaire-profil.html">Mon profil</a>
+            </nav>
+        </aside>
+
+        <main class="main-content beneficiary-main">
+            <section class="page-heading">
+                <h1>Mon profil</h1>
+                <p>Consultez les informations personnelles et familiales.</p>
+            </section>
+
+            <section class="beneficiary-section">
+                <div class="profile-card">
+                    <h2>Informations du bénéficiaire</h2>
+
+                    <div class="profile-grid">
+                        <div class="profile-field">
+                            <label for="full-name">Nom complet</label>
+                            <input id="full-name" value="—" readonly>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="email">E-mail</label>
+                            <input id="email" value="—" readonly>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="phone">Téléphone</label>
+                            <input id="phone" value="—" readonly>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="address">Adresse</label>
+                            <input id="address" value="—" readonly>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="family-ref">Référence famille</label>
+                            <input id="family-ref" value="—" readonly>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="members">Nombre de membres</label>
+                            <input id="members" value="—" readonly>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="beneficiary-section">
+                <div class="password-card">
+                    <h2>Changer le mot de passe</h2>
+
+                    <form id="password-form">
+                        <div class="profile-grid">
+                            <div class="profile-field">
+                                <label for="current-password">Mot de passe actuel</label>
+                                <input id="current-password" type="password" required>
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="new-password">Nouveau mot de passe</label>
+                                <input id="new-password" type="password" required>
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+                                <input id="confirm-password" type="password" required>
+                            </div>
+                        </div>
+
+                        <div class="password-actions">
+                            <button class="primary-button" type="submit">Changer le mot de passe</button>
+                        </div>
+                        <p class="form-message" id="password-message"></p>
+                    </form>
+                </div>
+            </section>
+
+            <section class="beneficiary-section">
+                <div class="password-card">
+                    <h2>Désactiver mon compte</h2>
+                    <p class="danger-text">Une fois désactivé, vous ne pourrez plus vous connecter avec ce compte et vous serez déconnecté.</p>
+                    <button type="button" class="danger-button" id="deactivate-account">Désactiver mon compte</button>
+                    <p class="form-message" id="deactivate-message"></p>
+                </div>
+            </section>
+
+            <footer class="beneficiary-footer">
+                Espace bénéficiaire · Données enregistrées
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

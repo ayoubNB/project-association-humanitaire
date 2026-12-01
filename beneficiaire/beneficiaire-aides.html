@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solidarité - Mes aides</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="beneficiaire.css">
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+    <header class="topbar beneficiary-topbar">
+        <a href="beneficiaire-accueil.html" class="topbar-brand">
+            solidarité
+            <small>Pour une communauté plus solidaire</small>
+        </a>
+
+        <div class="profile">
+            <div class="avatar">A</div>
+            <div class="profile-copy">
+                <strong id="profile-name">Bénéficiaire</strong>
+                <span>solidarité</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar beneficiary-sidebar">
+            <p class="sidebar-label">MENU</p>
+            <nav class="navigation">
+                <a class="nav-link" href="beneficiaire-accueil.html">Accueil</a>
+                <a class="nav-link active" href="beneficiaire-aides.html">Mes aides</a>
+                <a class="nav-link" href="beneficiaire-profil.html">Mon profil</a>
+            </nav>
+        </aside>
+
+        <main class="main-content beneficiary-main">
+            <section class="page-heading">
+                <h1>Mes aides</h1>
+                <p>Consultez l'historique des aides reçues par votre famille.</p>
+            </section>
+
+            <section class="stats-grid beneficiary-stats aid-stats">
+                <article class="stat-card">
+                    <p>Aides reçues</p>
+                    <strong id="aid-stat-count">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <p>Dernière aide</p>
+                    <strong id="aid-stat-last">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <p>Bons disponibles</p>
+                    <strong id="aid-stat-vouchers">—</strong>
+                </article>
+            </section>
+
+            <section class="beneficiary-section aid-history">
+                <h2>Historique des aides</h2>
+
+                <div class="history-card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type d'aide</th>
+                                    <th>Description</th>
+                                    <th>Référence</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="aids-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="beneficiary-section voucher-section">
+                <h2>Bons de donation disponibles</h2>
+
+                <div id="vouchers-list" class="vouchers-list"></div>
+            </section>
+
+            <footer class="beneficiary-footer">
+                Espace bénéficiaire · Données enregistrées
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

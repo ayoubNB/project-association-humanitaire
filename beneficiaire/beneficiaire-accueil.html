@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solidarité - Accueil</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="beneficiaire.css">
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+    <header class="topbar beneficiary-topbar">
+        <a href="beneficiaire-accueil.html" class="topbar-brand">
+            solidarité
+            <small>Pour une communauté plus solidaire</small>
+        </a>
+        <div class="profile">
+            <div class="avatar">A</div>
+            <div class="profile-copy">
+                <strong id="profile-name">Bénéficiaire</strong>
+                <span>solidarité</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar beneficiary-sidebar">
+            <p class="sidebar-label">MENU</p>
+            <nav class="navigation">
+                <a class="nav-link active" href="beneficiaire-accueil.html">Accueil</a>
+                <a class="nav-link" href="beneficiaire-aides.html">Mes aides</a>
+                <a class="nav-link" href="beneficiaire-profil.html">Mon profil</a>
+            </nav>
+        </aside>
+
+        <main class="main-content beneficiary-main">
+            <section class="page-heading">
+                <h1>Bienvenue</h1>
+                <p>Consultez la situation de votre famille et les aides reçues.</p>
+            </section>
+
+            <section class="stats-grid beneficiary-stats">
+                <article class="stat-card">
+                    <p>Membres de la famille</p>
+                    <strong id="stat-members">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <p>Aides reçues</p>
+                    <strong id="stat-aids">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <p>Dernière aide</p>
+                    <strong id="stat-last-aid">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <p>Éligibilité ce mois-ci</p>
+                    <span class="eligibility" id="stat-eligibility">—</span>
+                </article>
+            </section>
+
+            <section class="beneficiary-section">
+                <h2>Situation de votre famille</h2>
+
+                <div class="family-card">
+                    <div class="family-field">
+                        <span>Chef de famille</span>
+                        <strong id="family-head">—</strong>
+                    </div>
+
+                    <div class="family-field">
+                        <span>Référence famille</span>
+                        <strong id="family-ref">—</strong>
+                    </div>
+
+                    <div class="family-field">
+                        <span>Adresse</span>
+                        <strong id="family-city">—</strong>
+                    </div>
+
+                    <div class="family-field">
+                        <p id="family-members-text">Nombre de membres : —</p>
+                    </div>
+
+                    <div class="family-field">
+                        <p id="family-last-aid-text">Dernière aide : —</p>
+                    </div>
+
+                    <div class="family-field">
+                        <p>Type d'aide : <span id="family-aid-type">—</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="beneficiary-section">
+                <h2>Mes dernières aides</h2>
+
+                <div class="history-card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type d'aide</th>
+                                    <th>Description</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-aids-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="beneficiary-footer">
+                Espace bénéficiaire · Données enregistrées
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

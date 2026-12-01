@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des distributions — Solidarité</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="index.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile"><div class="avatar">P</div><div class="profile-copy"><strong>Personnel</strong><span>solidarité</span></div></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">S</span><strong>solidarite</strong></a>
+      <p class="sidebar-label">ESPACE PERSONNEL</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Tableau de bord</span></a>
+        <a class="nav-link " href="beneficiaires.html"><span class="nav-icon">♧</span><span>Bénéficiaires</span></a>
+        <a class="nav-link " href="donateurs.html"><span class="nav-icon">♥</span><span>Donateurs</span></a>
+        <a class="nav-link " href="dons.html"><span class="nav-icon">♔</span><span>Dons</span></a>
+        <a class="nav-link active" href="distributions.html"><span class="nav-icon">⇄</span><span>Distributions</span></a>
+        <a class="nav-link " href="bons.html"><span class="nav-icon">⚿</span><span>Bons</span></a>
+        <a class="nav-link " href="evenements.html"><span class="nav-icon">◷</span><span>Événements</span></a>
+        <a class="nav-link " href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès opérationnel</p>
+    </aside>
+    <main class="main-content">
+
+      <section class="page-heading"><h1>Gestion des distributions</h1><p>Enregistrez l'aide remise aux familles et suivez les distributions.</p></section>
+      <section class="stats-grid">
+        <article class="stat-card"><p>Distributions aujourd'hui</p><strong id="dist-total">2</strong></article>
+        <article class="stat-card"><p>Familles accompagnées</p><strong>2</strong></article>
+        <article class="stat-card"><p>Colis remis</p><strong>1</strong></article>
+        <article class="stat-card"><p>Bons remis en aide</p><strong>120 TND</strong></article>
+      </section>
+      <section class="two-column-layout distribution-layout">
+        <article class="panel form-panel">
+          <h2>Nouvelle distribution</h2><p class="panel-subtitle">Associez chaque aide à une référence famille.</p>
+          <form id="distribution-form" class="stack-form">
+            <label>Référence famille *<select required><option value="">Rechercher une référence ou un nom</option><option>FAM-001 — Leila Mansouri</option><option>FAM-002 — Sami Ben Salem</option><option>FAM-003 — Nour Gharbi</option></select></label>
+            <div class="form-grid"><label>Date de remise *<input type="date" value="2026-11-03" required></label><label>Type d'aide *<select required><option value="">Sélectionner</option><option>Alimentaire</option><option>Vestimentaire</option><option>Bon donation</option><option>Financière</option></select></label>
+            <label>Quantité ou montant *<input required placeholder="Saisir une valeur"></label><label>Unité *<select required><option value="">TND, colis, pièces...</option><option>TND</option><option>colis</option><option>pièces</option></select></label></div>
+            <label>Référence du bon (facultatif)<input placeholder="Ex. BON-02601"></label>
+            <label>Observations<textarea placeholder="Détails de l'aide remise à la famille..."></textarea></label>
+            <div class="form-actions"><button class="primary-button" type="submit">Enregistrer la distribution</button><button class="secondary-button" type="reset">Effacer</button></div>
+          </form>
+        </article>
+        <article class="panel list-panel">
+          <h2>Distributions du jour</h2><p class="panel-subtitle">2 aides remises · 03 novembre 2026</p>
+          <div class="table-wrap"><table id="distributions-table"><thead><tr><th>Référence</th><th>Famille</th><th>Aide</th><th>Valeur</th><th>Statut</th></tr></thead><tbody>
+            <tr><td><strong>DST-02602</strong><small>11:20</small></td><td><strong>FAM-002</strong><small>Sami Ben Salem</small></td><td>Alimentaire</td><td><strong>1 colis</strong></td><td><span class="status active">Remis</span></td></tr>
+            <tr><td><strong>DST-02601</strong><small>10:10</small></td><td><strong>FAM-001</strong><small>Leila Mansouri</small></td><td>Bon donation</td><td><strong>120 TND</strong></td><td><span class="status active">Remis</span></td></tr>
+          </tbody></table></div>
+          <div class="info-box"><strong>Un suivi par famille</strong><p>La référence famille relie chaque remise à son dossier et, le cas échéant, à son bon de donation.</p></div>
+          <div class="table-bottom"><span id="dist-count">Affichage de 1 à 2 sur 2 distributions</span><div class="pagination" id="dist-pagination"></div></div>
+        </article>
+      </section>
+      <footer class="page-footer">Données d'exemple · Espace personnel</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

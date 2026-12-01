@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des bons — Solidarité</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="index.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile"><div class="avatar">P</div><div class="profile-copy"><strong>Personnel</strong><span>solidarité</span></div></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">S</span><strong>solidarite</strong></a>
+      <p class="sidebar-label">ESPACE PERSONNEL</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Tableau de bord</span></a>
+        <a class="nav-link " href="beneficiaires.html"><span class="nav-icon">♧</span><span>Bénéficiaires</span></a>
+        <a class="nav-link " href="donateurs.html"><span class="nav-icon">♥</span><span>Donateurs</span></a>
+        <a class="nav-link " href="dons.html"><span class="nav-icon">♔</span><span>Dons</span></a>
+        <a class="nav-link " href="distributions.html"><span class="nav-icon">⇄</span><span>Distributions</span></a>
+        <a class="nav-link active" href="bons.html"><span class="nav-icon">⚿</span><span>Bons</span></a>
+        <a class="nav-link " href="evenements.html"><span class="nav-icon">◷</span><span>Événements</span></a>
+        <a class="nav-link " href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès opérationnel</p>
+    </aside>
+    <main class="main-content">
+
+      <section class="page-heading"><h1>Gestion des bons</h1><p>Créez des bons de donation et suivez leur utilisation.</p></section>
+      <section class="stats-grid">
+        <article class="stat-card"><p>Bons créés aujourd'hui</p><strong id="voucher-total">3</strong></article>
+        <article class="stat-card"><p>Bons disponibles</p><strong>2</strong></article>
+        <article class="stat-card"><p>Bon utilisé</p><strong>1</strong></article>
+        <article class="stat-card"><p>Valeur totale émise</p><strong>300 TND</strong></article>
+      </section>
+      <section class="two-column-layout voucher-layout">
+        <article class="panel form-panel">
+          <h2>Nouveau bon de donation</h2><p class="panel-subtitle">Un bon nominatif associé à une famille.</p>
+          <form id="voucher-form" class="stack-form">
+            <label>Référence famille *<select required><option value="">Rechercher une référence ou un nom</option><option>FAM-001 — Leila Mansouri</option><option>FAM-002 — Sami Ben Salem</option><option>FAM-003 — Nour Gharbi</option></select></label>
+            <div class="form-grid"><label>Montant (TND) *<input type="number" min="1" required placeholder="Ex. 100"></label><label>Usage *<select required><option>Alimentaire</option><option>Vestimentaire</option><option>Scolaire</option><option>Général</option></select></label>
+            <label>Date d'émission *<input type="date" value="2026-11-03" required></label><label>Valable jusqu'au *<input type="date" value="2026-12-03" required></label></div>
+            <label>Établissement partenaire (facultatif)<select><option value="">Sélectionner un établissement</option><option>Épicerie du Quartier</option><option>Supermarché Central</option></select></label>
+            <label>Notes<textarea placeholder="Conditions ou précisions sur le bon..."></textarea></label>
+            <div class="form-actions"><button class="primary-button" type="submit">Créer le bon</button><button class="secondary-button" type="reset">Effacer</button></div>
+          </form>
+        </article>
+        <article class="panel list-panel">
+          <h2>Bons de donation</h2><p class="panel-subtitle">Créés le 03 novembre 2026 · 2 disponibles</p>
+          <div class="table-wrap"><table id="vouchers-table"><thead><tr><th>Bon</th><th>Famille</th><th>Valeur</th><th>Validité</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+            <tr><td><strong>BON-02603</strong></td><td><strong>FAM-003</strong><small>Nour Gharbi</small></td><td><strong>80 TND</strong></td><td>03/12/2026</td><td><span class="status active">Actif</span></td><td class="voucher-actions"><button data-use="BON-02603">Utiliser</button><button data-print="BON-02603">Imprimer</button></td></tr>
+            <tr><td><strong>BON-02602</strong></td><td><strong>FAM-002</strong><small>Sami Ben Salem</small></td><td><strong>100 TND</strong></td><td>03/12/2026</td><td><span class="status active">Actif</span></td><td class="voucher-actions"><button data-use="BON-02602">Utiliser</button><button data-print="BON-02602">Imprimer</button></td></tr>
+            <tr><td><strong>BON-02601</strong></td><td><strong>FAM-001</strong><small>Leila Mansouri</small></td><td><strong>120 TND</strong></td><td>03/12/2026</td><td><span class="status used">Utilisé</span></td><td class="voucher-actions"><button data-view="BON-02601">Voir</button><button data-print="BON-02601">Imprimer</button></td></tr>
+          </tbody></table></div>
+          <p class="helper-note">Un bon utilisé reste consultable dans l'historique.</p>
+          <div class="table-bottom"><span id="voucher-count">Affichage de 1 à 3 sur 3 bons</span><div class="pagination" id="voucher-pagination"></div></div>
+        </article>
+      </section>
+      <footer class="page-footer">Données d'exemple · Espace personnel</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

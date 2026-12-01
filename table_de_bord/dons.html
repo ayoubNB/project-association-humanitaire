@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>solidarite - Dons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="dons.css" />
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="header-bar">
+        <a class="header-brand" href="table_de_bord.html">
+          solidarité
+          <small>Pour une communauté plus solidaire</small>
+        </a>
+        <div class="header-profile">
+          <div class="header-avatar">A</div>
+          <div class="header-profile-copy">
+            <strong>Administrateur</strong>
+            <span>solidarité</span>
+          </div>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <div class="menu-block">
+          <p class="menu-title">MENU</p>
+          <ul class="nav-list">
+            <li><a href="table_de_bord.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/></svg></span> Tableau de bord</a></li>
+            <li><a href="fournisseurs.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M7 8.5V6.8A1.8 1.8 0 0 1 8.8 5h6.4A1.8 1.8 0 0 1 17 6.8v1.7M5 8.5v9.7h14V8.5"/></svg></span> Fournisseurs</a></li>
+            <li><a href="personnel.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10.2a3 3 0 1 1 6 0v.4a3 3 0 1 1-6 0zm-4.5 9c.8-2.4 3.4-4 6.5-4s5.7 1.6 6.5 4"/></svg></span> Personnel</a></li>
+            <li><a href="donateurs.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-9-8.4A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 9 6c-1.5 4-9 8.4-9 8.4Z"/></svg></span> Donateurs</a></li>
+            <li><a href="beneficiaires.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.3-3.1 4-4.5 6.5-4.5s5.2 1.4 6.5 4.5"/></svg></span> Bénéficiaires</a></li>
+            <li><a href="dons.html" class="nav-item active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15.5h12M8 12.5h8M10 9.5h4M6 18h12a1.5 1.5 0 0 0 1.5-1.5V7.5A1.5 1.5 0 0 0 18 6H6a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 6 18Z"/></svg></span> Dons</a></li>
+            <li><a href="statistiques.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V10M12 18.5V5.5M19 18.5v-8"/><path d="M3.5 18.5h17"/></svg></span> Statistiques</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="content-panel">
+        <section class="main-content">
+          <div class="header-row">
+            <div>
+              <div class="page-title">Gestion des dons</div>
+              <div class="page-subtitle">Suivez les dons reçus et leurs statuts.</div>
+            </div>
+            <button type="button" class="primary-action" id="add-donation">+ Ajouter un don</button>
+          </div>
+
+          <div class="stats-row wide-stats">
+            <div class="stat-card compact-card">
+              <div class="stat-label">Dons reçus</div>
+              <div class="stat-value" id="stat-donations-received">128</div>
+            </div>
+            <div class="stat-card compact-card">
+              <div class="stat-label">Dons validés</div>
+              <div class="stat-value" id="stat-donations-validated">96</div>
+            </div>
+            <div class="stat-card compact-card">
+              <div class="stat-label">Dons en attente</div>
+              <div class="stat-value" id="stat-donations-pending">18</div>
+            </div>
+            <div class="stat-card compact-card">
+              <div class="stat-label">Montant total</div>
+              <div class="stat-value" id="stat-donations-amount">24.5K</div>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <input type="search" id="donation-search" placeholder="Rechercher un don..." aria-label="Rechercher un don" />
+            </div>
+            <div class="select-box">
+              <label>Type</label>
+              <select id="type-filter" aria-label="Filtrer par type">
+                <option>Tous</option>
+                <option>Financier</option>
+                <option>Alimentaire</option>
+                <option>Vêtements</option>
+                <option>Équipement</option>
+                <option>Médicaments</option>
+              </select>
+            </div>
+            <div class="select-box">
+              <label>Statut</label>
+              <select id="status-filter" aria-label="Filtrer par statut">
+                <option>Tous</option>
+                <option>Reçu</option>
+                <option>En cours</option>
+              </select>
+            </div>
+            <button type="button" class="secondary-action" id="reset-filters">↻ Réinitialiser</button>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header">
+              <div>
+                <div class="table-title">Historique des dons</div>
+                <div class="table-subtitle">Suivi détaillé des contributions reçues</div>
+              </div>
+              <button type="button" class="ghost-action" id="export-donations">Exporter</button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Donateur</th>
+                    <th>Type</th>
+                    <th>Mode</th>
+                    <th>Date</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sarah M.</td>
+                    <td>Alimentaire</td>
+                    <td>Virement</td>
+                    <td>12/04/2025</td>
+                    <td>1500 TND</td>
+                    <td><span class="status success">Reçu</span></td>
+                    <td class="action-cell">
+                      <button type="button" class="mini-icon" data-action="edit" aria-label="Modifier le don de Sarah M.">✎</button>
+                      <button type="button" class="mini-icon danger" data-action="delete" aria-label="Supprimer le don de Sarah M.">🗑</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Youssef B.</td>
+                    <td>Financier</td>
+                    <td>Carte</td>
+                    <td>09/04/2025</td>
+                    <td>3200 TND</td>
+                    <td><span class="status success">Reçu</span></td>
+                    <td class="action-cell">
+                      <button type="button" class="mini-icon" data-action="edit" aria-label="Modifier le don de Youssef B.">✎</button>
+                      <button type="button" class="mini-icon danger" data-action="delete" aria-label="Supprimer le don de Youssef B.">🗑</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Leila K.</td>
+                    <td>Vêtements</td>
+                    <td>Espèces</td>
+                    <td>05/04/2025</td>
+                    <td>900 TND</td>
+                    <td><span class="status pending">En cours</span></td>
+                    <td class="action-cell">
+                      <button type="button" class="mini-icon" data-action="edit" aria-label="Modifier le don de Leila K.">✎</button>
+                      <button type="button" class="mini-icon danger" data-action="delete" aria-label="Supprimer le don de Leila K.">🗑</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Hassan R.</td>
+                    <td>Équipement</td>
+                    <td>Virement</td>
+                    <td>03/04/2025</td>
+                    <td>2100 TND</td>
+                    <td><span class="status success">Reçu</span></td>
+                    <td class="action-cell">
+                      <button type="button" class="mini-icon" data-action="edit" aria-label="Modifier le don de Hassan R.">✎</button>
+                      <button type="button" class="mini-icon danger" data-action="delete" aria-label="Supprimer le don de Hassan R.">🗑</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Amal T.</td>
+                    <td>Alimentaire</td>
+                    <td>PayPal</td>
+                    <td>01/04/2025</td>
+                    <td>1150 TND</td>
+                    <td><span class="status pending">En cours</span></td>
+                    <td class="action-cell">
+                      <button type="button" class="mini-icon" data-action="edit" aria-label="Modifier le don de Amal T.">✎</button>
+                      <button type="button" class="mini-icon danger" data-action="delete" aria-label="Supprimer le don de Amal T.">🗑</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Karim D.</td>
+                    <td>Financier</td>
+                    <td>Virement</td>
+                    <td>27/03/2025</td>
+                    <td>4800 TND</td>
+                    <td><span class="status success">Reçu</span></td>
+                    <td class="action-cell">
+                      <button type="button" class="mini-icon" data-action="edit" aria-label="Modifier le don de Karim D.">✎</button>
+                      <button type="button" class="mini-icon danger" data-action="delete" aria-label="Supprimer le don de Karim D.">🗑</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Nadia C.</td>
+                    <td>Médicaments</td>
+                    <td>Carte</td>
+                    <td>22/03/2025</td>
+                    <td>2200 TND</td>
+                    <td><span class="status success">Reçu</span></td>
+                    <td class="action-cell">
+                      <button type="button" class="mini-icon" data-action="edit" aria-label="Modifier le don de Nadia C.">✎</button>
+                      <button type="button" class="mini-icon danger" data-action="delete" aria-label="Supprimer le don de Nadia C.">🗑</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="footer-row">
+              <div id="donation-range" aria-live="polite">Affiche de 1 à 7 sur 128 dons</div>
+              <div class="pager" id="donation-pager" aria-label="Pagination des dons"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog class="donation-dialog" id="donation-dialog" aria-labelledby="donation-dialog-title">
+      <form id="donation-form">
+        <div class="dialog-header">
+          <h2 id="donation-dialog-title">Ajouter un don</h2>
+          <button type="button" class="dialog-close" id="close-donation-dialog" aria-label="Fermer">×</button>
+        </div>
+        <label>Donateur
+          <select name="donor" required></select>
+        </label>
+        <div class="dialog-fields">
+          <label>Date de réception<input name="date" type="date" required /></label>
+          <label>Type de don
+            <select name="type" required>
+              <option>Financier</option><option>Alimentaire</option><option>Vêtements</option><option>Équipement</option><option>Médicaments</option>
+            </select>
+          </label>
+        </div>
+        <div class="dialog-fields">
+          <label><span id="donation-amount-label">Montant (TND)</span><input name="amount" type="number" min="0.01" step="0.01" required /></label>
+          <label id="unit-field" hidden>Unité
+            <select name="unit"><option>TND</option></select>
+          </label>
+        </div>
+        <label>Mode de réception
+          <select name="mode" required>
+            <option>Virement</option><option>Carte</option><option>Espèces</option><option>PayPal</option>
+          </select>
+        </label>
+        <label id="description-field" hidden>Description
+          <textarea name="notes" rows="2" maxlength="300" placeholder="Description, état des articles..."></textarea>
+        </label>
+        <label>Statut
+          <select name="status" required><option>Reçu</option><option>En cours</option></select>
+        </label>
+        <div class="dialog-actions">
+          <button type="submit" class="primary-action">Enregistrer le don</button>
+          <button type="button" class="secondary-action" id="cancel-donation">Annuler</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="dons.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>solidarite - Fournisseurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="fournisseurs.css" />
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="header-bar">
+        <a class="header-brand" href="table_de_bord.html">
+          solidarité
+          <small>Pour une communauté plus solidaire</small>
+        </a>
+        <div class="header-profile">
+          <div class="header-avatar">A</div>
+          <div class="header-profile-copy">
+            <strong>Administrateur</strong>
+            <span>solidarité</span>
+          </div>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <div class="menu-block">
+          <p class="menu-title">MENU</p>
+          <ul class="nav-list">
+            <li><a href="table_de_bord.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/></svg></span> Tableau de bord</a></li>
+            <li><a href="fournisseurs.html" class="nav-item active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M7 8.5V6.8A1.8 1.8 0 0 1 8.8 5h6.4A1.8 1.8 0 0 1 17 6.8v1.7M5 8.5v9.7h14V8.5"/></svg></span> Fournisseurs</a></li>
+            <li><a href="personnel.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10.2a3 3 0 1 1 6 0v.4a3 3 0 1 1-6 0zm-4.5 9c.8-2.4 3.4-4 6.5-4s5.7 1.6 6.5 4"/></svg></span> Personnel</a></li>
+            <li><a href="donateurs.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-9-8.4A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 9 6c-1.5 4-9 8.4-9 8.4Z"/></svg></span> Donateurs</a></li>
+            <li><a href="beneficiaires.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.3-3.1 4-4.5 6.5-4.5s5.2 1.4 6.5 4.5"/></svg></span> Bénéficiaires</a></li>
+            <li><a href="dons.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15.5h12M8 12.5h8M10 9.5h4M6 18h12a1.5 1.5 0 0 0 1.5-1.5V7.5A1.5 1.5 0 0 0 18 6H6a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 6 18Z"/></svg></span> Dons</a></li>
+            <li><a href="statistiques.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V10M12 18.5V5.5M19 18.5v-8"/><path d="M3.5 18.5h17"/></svg></span> Statistiques</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="content-panel">
+        <section class="main-content supplier-page">
+          <div class="supplier-heading">
+            <span class="supplier-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 5.2 5h13.6L21 9v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-2-2Z"/><path d="M5 13v7h14v-7M9 20v-5h6v5"/></svg></span>
+            <div><h1 class="page-title">Gestion des fournisseurs</h1><p class="page-subtitle">Gérez les magasins et commerces partenaires qui acceptent les bons de donation.</p></div>
+            <button type="button" class="primary-action" id="add-supplier">+ Ajouter un fournisseur</button>
+          </div>
+
+          <div class="stats-row wide-stats supplier-stats" aria-live="polite">
+            <div class="stat-card compact-card"><div class="stat-label">Total des fournisseurs</div><div class="stat-value" id="supplier-count">12</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Fournisseurs actifs</div><div class="stat-value" id="supplier-active">10</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Fournisseurs en attente</div><div class="stat-value" id="supplier-pending">2</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Fournisseurs désactivés</div><div class="stat-value" id="supplier-inactive">0</div></div>
+          </div>
+
+          <div class="table-card supplier-workspace">
+            <div class="supplier-toolbar">
+              <div class="search-box supplier-search"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="supplier-search" placeholder="Rechercher un fournisseur..." aria-label="Rechercher un fournisseur" /></div>
+              <label class="supplier-filter"><span>Statut</span><select id="supplier-status" aria-label="Filtrer par statut"><option value="Tous">Tous les statuts</option><option>Actif</option><option>En attente</option><option>Désactivé</option></select></label>
+              <label class="supplier-filter"><span>Catégorie</span><select id="supplier-category" aria-label="Filtrer par catégorie"><option value="Toutes">Toutes les catégories</option><option>Supermarché</option><option>Hypermarché</option><option>Épicerie</option><option>Produits bio</option><option>Boulangerie</option><option>Pharmacie</option></select></label>
+              <button type="button" class="secondary-action" id="reset-supplier-filters">↻ Réinitialiser</button>
+            </div>
+            <div class="table-wrapper supplier-table-wrapper">
+              <table class="data-table supplier-table">
+                <thead><tr><th aria-label="Logo"></th><th>Nom du magasin</th><th>Catégorie</th><th>Matricule fiscal</th><th>Téléphone</th><th>Adresse</th><th>Statut</th><th>Actions</th></tr></thead>
+                <tbody id="supplier-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog class="donation-dialog" id="supplier-dialog" aria-labelledby="supplier-dialog-title">
+      <form id="supplier-form">
+        <div class="dialog-header"><h2 id="supplier-dialog-title">Ajouter un fournisseur</h2><button type="button" class="dialog-close" id="close-supplier-dialog" aria-label="Fermer">×</button></div>
+        <label>Nom du magasin<input name="name" required maxlength="100" /></label>
+        <div class="dialog-fields"><label>Catégorie<select name="category" required><option>Supermarché</option><option>Hypermarché</option><option>Épicerie</option><option>Produits bio</option><option>Boulangerie</option><option>Pharmacie</option></select></label><label>Matricule fiscal<input name="taxId" required maxlength="30" /></label></div>
+        <label>Téléphone<input name="phone" type="tel" required maxlength="30" /></label>
+        <label>Adresse<input name="address" required maxlength="140" /></label>
+        <label>Statut<select name="status" required><option>Actif</option><option>En attente</option><option>Désactivé</option></select></label>
+        <div class="dialog-actions"><button type="button" class="secondary-action" id="cancel-supplier">Annuler</button><button type="submit" class="primary-action">Enregistrer</button></div>
+      </form>
+    </dialog>
+    <dialog class="donation-dialog supplier-details-dialog" id="supplier-details" aria-labelledby="supplier-details-title">
+      <div class="dialog-header"><h2 id="supplier-details-title">Détails du fournisseur</h2><button type="button" class="dialog-close" id="close-supplier-details" aria-label="Fermer">×</button></div>
+      <dl id="supplier-details-content"></dl>
+    </dialog>
+    <script src="fournisseurs.js"></script>
+  </body>
+</html>

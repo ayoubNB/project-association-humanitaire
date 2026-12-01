@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>solidarite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="../table_de_bord/auth.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="auth-panel">
+        <section class="login-panel">
+          <div class="brand">solidarite</div>
+
+          <h1>Heureux de vous revoir !</h1>
+
+          <form class="login-form">
+            <div class="field-group">
+              <label for="email">Email adresse</label>
+              <input id="email" type="email" placeholder="Entre votre email" autocomplete="username" required />
+            </div>
+
+            <div class="field-group password-group">
+              <div class="label-row">
+                <label for="password">Mot de passe</label>
+                <a href="#">Mot de passe oublié</a>
+              </div>
+              <div class="password-input-wrap">
+                <input id="password" type="password" placeholder="Mot de passe" autocomplete="current-password" required />
+                <button type="button" class="toggle-password" aria-label="Afficher le mot de passe" aria-pressed="false">
+                  Afficher
+                </button>
+              </div>
+            </div>
+
+            <label class="remember-me" for="remember">
+              <input id="remember" type="checkbox" />
+              <span>Se souvenir pendant 24 heures</span>
+            </label>
+
+            <button type="submit">Se connecter</button>
+            <p class="login-message" id="login-message" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <aside class="visual-panel" aria-label="Illustration de feuilles">
+          <div class="image-frame"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

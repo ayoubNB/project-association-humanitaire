@@ -1,0 +1,430 @@
+
+.beneficiary-topbar {
+    height: 73px;
+    padding: 0 50px 0 28px;
+}
+
+.beneficiary-topbar .topbar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 22px;
+}
+
+.beneficiary-topbar .topbar-brand small {
+    color: #7185a4;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.beneficiary-topbar .logout-button {
+    min-height: 34px;
+    margin-left: 4px;
+    padding: 0 14px;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.beneficiary-topbar .logout-button:hover {
+    background: var(--green);
+    color: #fff;
+}
+
+.beneficiary-sidebar {
+    width: 243px;
+    flex-basis: 243px;
+    padding: 29px 19px;
+}
+
+.beneficiary-sidebar .sidebar-brand,
+.beneficiary-sidebar .brand-mark,
+.beneficiary-sidebar .sidebar-footer {
+    display: none;
+}
+
+.beneficiary-sidebar .sidebar-label {
+    margin: 0 0 13px 8px;
+    color: #82938c;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.beneficiary-sidebar .navigation {
+    gap: 5px;
+}
+
+.beneficiary-sidebar .nav-link {
+    min-height: 44px;
+    padding: 0 25px;
+    font-size: 13px;
+}
+
+.beneficiary-sidebar .nav-icon {
+    display: none;
+}
+
+.beneficiary-main {
+    padding: 26px 30px 32px;
+}
+
+.beneficiary-main .page-heading h1 {
+    font-size: 25px;
+}
+
+.beneficiary-main .page-heading p {
+    color: #7185a4;
+}
+
+.beneficiary-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.beneficiary-stats .stat-card {
+    min-height: 103px;
+    padding: 15px 19px;
+    border-radius: 10px;
+}
+
+.beneficiary-stats .stat-card p {
+    color: #7185a4;
+    margin-bottom: 20px;
+}
+
+.beneficiary-stats .stat-card strong {
+    font-size: 24px;
+}
+
+.eligibility {
+    display: inline-block;
+    width: 137px;
+    padding: 8px 20px;
+    border-radius: 24px;
+    color: #00975d;
+    background: #e3f8ee;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.beneficiary-section {
+    margin-top: 30px;
+}
+
+.beneficiary-section h2 {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.family-card,
+.history-card,
+.profile-card,
+.voucher-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.family-card {
+    min-height: 151px;
+    padding: 25px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 27px 25px;
+}
+
+.family-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.family-field span {
+    color: #7185a4;
+    font-size: 11px;
+}
+
+.family-field strong {
+    color: #2c3b52;
+    font-size: 14px;
+}
+
+.family-field p {
+    margin: 0;
+    color: #2c3b52;
+    font-size: 12px;
+}
+
+.history-card {
+    padding: 13px 12px 15px;
+    min-height: 264px;
+}
+
+.history-card table {
+    color: #2c3b52;
+    font-size: 12px;
+}
+
+.history-card th {
+    height: 39px;
+    color: #596e84;
+    background: #eff8f3;
+    border: 0;
+    font-size: 10px;
+}
+
+.history-card th:first-child {
+    border-radius: 6px 0 0 6px;
+}
+
+.history-card th:last-child {
+    border-radius: 0 6px 6px 0;
+}
+
+.history-card td {
+    height: 60px;
+    border-bottom: 1px solid #e7eee9;
+}
+
+.history-card tbody tr:nth-child(even) {
+    background: transparent;
+}
+
+.aid-status {
+    display: inline-block;
+    min-width: 96px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #e3f8ee;
+    color: #00975d;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.aid-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 724px;
+}
+
+.aid-history {
+    margin-top: 22px;
+}
+
+.aid-history .history-card {
+    min-height: 156px;
+    border: 0;
+    background: transparent;
+    padding: 0 11px;
+}
+
+.aid-history .history-card th {
+    background: #eff8f3;
+    border-radius: 0;
+}
+
+.aid-history .history-card td {
+    height: 63px;
+    color: #5d7185;
+    font-size: 10px;
+}
+
+.voucher-section {
+    margin-top: 47px;
+}
+
+.vouchers-list {
+    display: grid;
+    gap: 14px;
+}
+
+.voucher-empty {
+    margin: 0;
+    color: #7185a4;
+    font-size: 13px;
+}
+
+.voucher-card {
+    min-height: 114px;
+    padding: 17px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 200px;
+    align-items: start;
+    gap: 15px;
+    color: #2c3b52;
+    font-size: 12px;
+}
+
+.voucher-card strong {
+    font-size: 14px;
+}
+
+.voucher-card .aid-status {
+    width: 100%;
+}
+
+.profile-card {
+    min-height: 517px;
+    padding: 22px 26px;
+}
+
+.profile-card h2 {
+    margin: 0 0 35px;
+    font-size: 17px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 33px 44px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.profile-field label {
+    color: #566b83;
+    font-size: 12px;
+}
+
+.profile-field input {
+    height: 45px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 0 15px;
+    color: #2c3b52;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+}
+
+.profile-field input[readonly] {
+    background: #f4f7f5;
+    color: #4a5560;
+    cursor: default;
+}
+
+.password-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+}
+
+.password-card h2 {
+    margin: 0 0 28px;
+    font-size: 17px;
+}
+
+.password-actions {
+    margin-top: 26px;
+}
+
+.form-message {
+    margin: 12px 0 0;
+    color: #078b5d;
+    font-size: 12px;
+}
+
+.form-message.error {
+    color: #b3261e;
+}
+
+.danger-text {
+    color: #7d8792;
+    font-size: 12px;
+    margin: 0 0 16px;
+    max-width: 620px;
+}
+
+.danger-button {
+    min-height: 41px;
+    border-radius: 6px;
+    padding: 0 18px;
+    border: 1px solid #c0392b;
+    background: #c0392b;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 150ms ease;
+}
+
+.danger-button:hover {
+    filter: brightness(.95);
+}
+
+.beneficiary-footer {
+    margin-top: 28px;
+    color: #8ca0b9;
+    font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+    .beneficiary-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .voucher-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .beneficiary-topbar {
+        padding: 0 16px;
+    }
+
+    .beneficiary-sidebar {
+        padding: 13px 12px;
+    }
+
+    .beneficiary-main {
+        padding: 22px 16px 28px;
+    }
+
+    .family-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-card {
+        min-height: auto;
+    }
+
+    .profile-card h2 {
+        margin-bottom: 25px;
+    }
+
+    .voucher-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .beneficiary-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aid-stats {
+        max-width: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .family-card,
+    .voucher-card {
+        grid-template-columns: 1fr;
+    }
+}

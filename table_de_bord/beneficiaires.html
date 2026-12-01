@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>solidarite - Bénéficiaires</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="beneficiaires.css" />
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="header-bar">
+        <a class="header-brand" href="table_de_bord.html">
+          solidarité
+          <small>Pour une communauté plus solidaire</small>
+        </a>
+        <div class="header-profile">
+          <div class="header-avatar">A</div>
+          <div class="header-profile-copy">
+            <strong>Administrateur</strong>
+            <span>solidarité</span>
+          </div>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <div class="menu-block">
+          <p class="menu-title">MENU</p>
+          <ul class="nav-list">
+            <li><a href="table_de_bord.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/></svg></span> Tableau de bord</a></li>
+            <li><a href="fournisseurs.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M7 8.5V6.8A1.8 1.8 0 0 1 8.8 5h6.4A1.8 1.8 0 0 1 17 6.8v1.7M5 8.5v9.7h14V8.5"/></svg></span> Fournisseurs</a></li>
+            <li><a href="personnel.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10.2a3 3 0 1 1 6 0v.4a3 3 0 1 1-6 0zm-4.5 9c.8-2.4 3.4-4 6.5-4s5.7 1.6 6.5 4"/></svg></span> Personnel</a></li>
+            <li><a href="donateurs.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-9-8.4A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 9 6c-1.5 4-9 8.4-9 8.4Z"/></svg></span> Donateurs</a></li>
+            <li><a href="beneficiaires.html" class="nav-item active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.3-3.1 4-4.5 6.5-4.5s5.2 1.4 6.5 4.5"/></svg></span> Bénéficiaires</a></li>
+            <li><a href="dons.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15.5h12M8 12.5h8M10 9.5h4M6 18h12a1.5 1.5 0 0 0 1.5-1.5V7.5A1.5 1.5 0 0 0 18 6H6a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 6 18Z"/></svg></span> Dons</a></li>
+            <li><a href="statistiques.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V10M12 18.5V5.5M19 18.5v-8"/><path d="M3.5 18.5h17"/></svg></span> Statistiques</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="content-panel">
+        <section class="main-content beneficiary-page">
+          <div class="header-row beneficiary-heading">
+            <div><h1 class="page-title">Gestion des bénéficiaires</h1><p class="page-subtitle">Suivez les familles accompagnées et leurs besoins d’aide.</p></div>
+            <button type="button" class="primary-action" id="add-beneficiary">+ Ajouter un bénéficiaire</button>
+          </div>
+
+          <div class="stats-row wide-stats beneficiary-stats" aria-live="polite">
+            <div class="stat-card compact-card"><div class="stat-label">Bénéficiaires affichés</div><div class="stat-value" id="beneficiary-count">8</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Bénéficiaires actifs</div><div class="stat-value" id="beneficiary-active">6</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Bénéficiaires à valider</div><div class="stat-value" id="beneficiary-pending">1</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Bénéficiaires inactifs</div><div class="stat-value" id="beneficiary-inactive">1</div></div>
+          </div>
+
+          <div class="beneficiary-toolbar">
+            <label class="beneficiary-search"><span>Rechercher</span><span class="beneficiary-search-control"><span class="beneficiary-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.5 4.5"/></svg></span><input id="beneficiary-search" type="search" placeholder="Rechercher un bénéficiaire..." /></span></label>
+            <label class="beneficiary-filter"><span>Type d’aide</span><select id="beneficiary-aid"><option value="Tous">Tous</option><option>Alimentaire</option><option>Financière</option><option>Vestimentaire</option><option>Scolaire</option></select></label>
+            <label class="beneficiary-filter"><span>Statut</span><select id="beneficiary-status"><option value="Tous">Tous</option><option>Actif</option><option>À valider</option><option>Inactif</option></select></label>
+            <button type="button" class="secondary-action" id="reset-beneficiary-filters"><span aria-hidden="true">↻</span> Réinitialiser</button>
+          </div>
+
+          <div class="beneficiary-table-card">
+            <div class="beneficiary-table-heading"><span class="beneficiary-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.6a4.2 4.2 0 0 0-4.2-4.2H7.2A4.2 4.2 0 0 0 3 18.4V20M9.5 10.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6ZM17 4.2a3.3 3.3 0 0 1 0 6.3M17.5 14.3a4.2 4.2 0 0 1 3.5 4.1V20"/></svg></span><h2>Liste des bénéficiaires</h2></div>
+            <div class="table-wrapper beneficiary-table-wrapper">
+              <table class="data-table beneficiary-table">
+                <thead><tr><th>Référence famille</th><th>Nom complet</th><th>Téléphone</th><th>Ville</th><th>Personnes à charge</th><th>Type d’aide</th><th>Dernière aide</th><th>Statut</th><th>Actions</th></tr></thead>
+                <tbody id="beneficiary-rows"></tbody>
+              </table>
+            </div>
+            <div class="footer-row beneficiary-footer"><div id="beneficiary-range" aria-live="polite">Affichage de 1 à 8 sur 8 bénéficiaires</div><div class="pager" id="beneficiary-pager" aria-label="Pagination des bénéficiaires"></div></div>
+          </div>
+          <p class="beneficiary-demo-note">Maquette de démonstration · Données fictives, fournies à titre d’illustration</p>
+        </section>
+      </main>
+    </div>
+    <dialog class="donation-dialog" id="beneficiary-dialog" aria-labelledby="beneficiary-dialog-title">
+      <form id="beneficiary-form">
+        <div class="dialog-header"><h2 id="beneficiary-dialog-title">Ajouter un bénéficiaire</h2><button type="button" class="dialog-close" id="close-beneficiary-dialog" aria-label="Fermer">×</button></div>
+        <label>Référence famille<select name="reference" required></select></label>
+        <label>Nom complet<input name="name" required maxlength="100" /></label>
+        <div class="dialog-fields"><label>Téléphone<input name="phone" type="tel" required maxlength="30" /></label><label>Ville<input name="city" required maxlength="80" /></label></div>
+        <div class="dialog-fields"><label>Personnes à charge<input name="dependents" type="number" min="0" required /></label><label>Type d’aide<select name="aidType" required><option>Alimentaire</option><option>Financière</option><option>Vestimentaire</option><option>Scolaire</option></select></label></div>
+        <div class="dialog-fields dependent-names" id="dependent-names" hidden></div>
+        <div class="dialog-fields"><label>Dernière aide<input name="lastAid" type="date" /></label><label>Statut<select name="status" required><option>Actif</option><option>À valider</option><option>Inactif</option></select></label></div>
+        <div class="dialog-actions"><button type="button" class="secondary-action" id="cancel-beneficiary">Annuler</button><button type="submit" class="primary-action">Enregistrer</button></div>
+      </form>
+    </dialog>
+    <dialog class="donation-dialog beneficiary-details-dialog" id="beneficiary-details" aria-labelledby="beneficiary-details-title">
+      <div class="dialog-header"><h2 id="beneficiary-details-title">Détails du bénéficiaire</h2><button type="button" class="dialog-close" id="close-beneficiary-details" aria-label="Fermer">×</button></div>
+      <dl id="beneficiary-details-content"></dl>
+    </dialog>
+    <script src="beneficiaires.js"></script>
+  </body>
+</html>

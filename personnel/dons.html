@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des dons — Solidarité</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="index.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile"><div class="avatar">P</div><div class="profile-copy"><strong>Personnel</strong><span>solidarité</span></div></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">S</span><strong>solidarite</strong></a>
+      <p class="sidebar-label">ESPACE PERSONNEL</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Tableau de bord</span></a>
+        <a class="nav-link " href="beneficiaires.html"><span class="nav-icon">♧</span><span>Bénéficiaires</span></a>
+        <a class="nav-link " href="donateurs.html"><span class="nav-icon">♥</span><span>Donateurs</span></a>
+        <a class="nav-link active" href="dons.html"><span class="nav-icon">♔</span><span>Dons</span></a>
+        <a class="nav-link " href="distributions.html"><span class="nav-icon">⇄</span><span>Distributions</span></a>
+        <a class="nav-link " href="bons.html"><span class="nav-icon">⚿</span><span>Bons</span></a>
+        <a class="nav-link " href="evenements.html"><span class="nav-icon">◷</span><span>Événements</span></a>
+        <a class="nav-link " href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès opérationnel</p>
+    </aside>
+    <main class="main-content">
+
+      <section class="page-heading"><h1>Gestion des dons</h1><p>Enregistrez les dons entrants et consultez les dernières réceptions.</p></section>
+      <section class="stats-grid">
+        <article class="stat-card"><p>Dons reçus aujourd'hui</p><strong id="don-total">3</strong></article>
+        <article class="stat-card"><p>Montant financier reçu</p><strong>250 TND</strong></article>
+        <article class="stat-card"><p>Colis alimentaires reçus</p><strong>40</strong></article>
+        <article class="stat-card"><p>Vêtements reçus</p><strong>25 pièces</strong></article>
+      </section>
+      <section class="two-column-layout donation-layout">
+        <article class="panel form-panel">
+          <h2>Nouveau don entrant</h2><p class="panel-subtitle">Les champs marqués * sont obligatoires.</p>
+          <form id="donation-form" class="stack-form">
+            <label>Donateur *<select required><option value="">Rechercher ou saisir un donateur</option><option value="Anonyme">Donateur anonyme</option><option>Inès Baccar</option><option>Épicerie du Quartier</option><option>Amine Bouzama</option><option>Autre donateur</option></select></label>
+            <div class="form-grid"><label>Date de réception *<input type="date" value="2026-11-03" required></label><label>Type de don *<select id="don-type" required><option value="">Sélectionner</option><option>Alimentaire</option><option>Vestimentaire</option><option>Financier</option><option>Scolaire</option></select></label>
+            <label><span id="don-amount-label">Montant ou quantité *</span><input id="don-amount" required placeholder="Saisir une valeur"></label><label id="don-unit-label"><span id="don-unit-caption">Unité *</span><select id="don-unit" required><option value="">TND, colis, pièces...</option><option>TND</option><option>colis</option><option>pièces</option></select></label></div>
+            <label>Mode de réception *<select required><option value="">Sélectionner un mode</option><option>Sur place</option><option>Collecte</option><option>Virement bancaire</option></select></label>
+            <label>Notes<textarea placeholder="Description, état des articles..."></textarea></label>
+            <div class="form-actions"><button class="primary-button" type="submit">Enregistrer le don</button><button class="secondary-button" type="reset">Effacer</button></div>
+          </form>
+        </article>
+        <article class="panel list-panel">
+          <h2>Réceptions du jour</h2><p class="panel-subtitle">3 dons enregistrés · 03 novembre 2026</p>
+          <div class="table-wrap"><table id="donations-table"><thead><tr><th>Référence</th><th>Donateur</th><th>Type</th><th>Valeur</th><th>Statut</th></tr></thead><tbody>
+            <tr><td><strong>DON-02603</strong><small>10:40</small></td><td>Inès Baccar</td><td>Vestimentaire</td><td><strong>25 pièces</strong></td><td><span class="status active">Reçu</span></td></tr>
+            <tr><td><strong>DON-02602</strong><small>09:30</small></td><td>Épicerie du Quartier</td><td>Alimentaire</td><td><strong>40 colis</strong></td><td><span class="status active">Reçu</span></td></tr>
+            <tr><td><strong>DON-02601</strong><small>08:45</small></td><td>Amine Bouzama</td><td>Financier</td><td><strong>250 TND</strong></td><td><span class="status active">Reçu</span></td></tr>
+          </tbody></table></div>
+          <p class="helper-note">Chaque réception est conservée dans l'historique des dons.</p>
+          <div class="table-bottom"><span id="don-count">Affichage de 1 à 3 sur 3 dons</span><div class="pagination" id="don-pagination"></div></div>
+        </article>
+      </section>
+      <footer class="page-footer">Données d'exemple · Espace personnel</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

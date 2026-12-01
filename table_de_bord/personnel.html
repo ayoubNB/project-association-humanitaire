@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>solidarite - Personnel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="personnel.css" />
+    <script src="auth.js"></script>
+    <script src="api.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="header-bar">
+        <a class="header-brand" href="table_de_bord.html">
+          solidarité
+          <small>Pour une communauté plus solidaire</small>
+        </a>
+        <div class="header-profile">
+          <div class="header-avatar">A</div>
+          <div class="header-profile-copy">
+            <strong>Administrateur</strong>
+            <span>solidarité</span>
+          </div>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <div class="menu-block">
+          <p class="menu-title">MENU</p>
+          <ul class="nav-list">
+            <li><a href="table_de_bord.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/></svg></span> Tableau de bord</a></li>
+            <li><a href="fournisseurs.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M7 8.5V6.8A1.8 1.8 0 0 1 8.8 5h6.4A1.8 1.8 0 0 1 17 6.8v1.7M5 8.5v9.7h14V8.5"/></svg></span> Fournisseurs</a></li>
+            <li><a href="personnel.html" class="nav-item active"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10.2a3 3 0 1 1 6 0v.4a3 3 0 1 1-6 0zm-4.5 9c.8-2.4 3.4-4 6.5-4s5.7 1.6 6.5 4"/></svg></span> Personnel</a></li>
+            <li><a href="donateurs.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-9-8.4A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 9 6c-1.5 4-9 8.4-9 8.4Z"/></svg></span> Donateurs</a></li>
+            <li><a href="beneficiaires.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.3-3.1 4-4.5 6.5-4.5s5.2 1.4 6.5 4.5"/></svg></span> Bénéficiaires</a></li>
+            <li><a href="dons.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15.5h12M8 12.5h8M10 9.5h4M6 18h12a1.5 1.5 0 0 0 1.5-1.5V7.5A1.5 1.5 0 0 0 18 6H6a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 6 18Z"/></svg></span> Dons</a></li>
+            <li><a href="statistiques.html" class="nav-item"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5V10M12 18.5V5.5M19 18.5v-8"/><path d="M3.5 18.5h17"/></svg></span> Statistiques</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="content-panel">
+        <section class="main-content personnel-page">
+          <div class="header-row personnel-heading">
+            <div><h1 class="page-title">Gestion du personnel</h1><p class="page-subtitle">Gérez les membres et les accès de l’association</p></div>
+            <button type="button" class="primary-action" id="add-member">+ Ajouter un membre</button>
+          </div>
+
+          <div class="stats-row wide-stats personnel-stats" aria-live="polite">
+            <div class="stat-card compact-card"><div class="stat-label">Total du personnel</div><div class="stat-value" id="staff-total">18</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Membres actifs</div><div class="stat-value" id="staff-active">15</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Bénévoles</div><div class="stat-value" id="staff-volunteers">10</div></div>
+            <div class="stat-card compact-card"><div class="stat-label">Comptes désactivés</div><div class="stat-value" id="staff-disabled">3</div></div>
+          </div>
+
+          <div class="personnel-toolbar">
+            <label class="personnel-search-field"><span>Rechercher</span><input id="staff-search" type="search" placeholder="Nom, CIN ou téléphone..." /></label>
+            <label class="personnel-filter"><span>Fonction</span><select id="staff-function"><option value="Toutes">Toutes les fonctions</option><option>Coordinateur</option><option>Gestionnaire des dons</option><option>Agent social</option><option>Bénévole</option><option>Comptable</option></select></label>
+            <label class="personnel-filter"><span>Statut</span><select id="staff-status"><option value="Tous">Tous</option><option>Actif</option><option>Désactivé</option></select></label>
+            <button type="button" class="secondary-action" id="reset-staff-filters">↻ Réinitialiser</button>
+          </div>
+
+          <div class="personnel-table-card">
+            <div class="personnel-table-heading"><h2>Liste du personnel</h2><p id="staff-list-summary">18 membres au total · affichage de 5 exemples</p></div>
+            <div class="table-wrapper personnel-table-wrapper">
+              <table class="data-table personnel-table">
+                <thead><tr><th>Membre</th><th>CIN</th><th>Fonction</th><th>Téléphone</th><th>Statut</th><th>Actions</th></tr></thead>
+                <tbody id="staff-rows"></tbody>
+              </table>
+            </div>
+            <div class="footer-row personnel-footer">
+              <div id="staff-range" aria-live="polite">Affichage de 1 à 5 sur 18 membres</div>
+              <div class="pager" id="staff-pager" aria-label="Pagination du personnel"></div>
+            </div>
+          </div>
+          <p class="personnel-demo-note">Maquette de démonstration · Données fictives</p>
+        </section>
+      </main>
+    </div>
+    <dialog class="donation-dialog" id="staff-dialog" aria-labelledby="staff-dialog-title">
+      <form id="staff-form">
+        <div class="dialog-header"><h2 id="staff-dialog-title">Ajouter un membre</h2><button type="button" class="dialog-close" id="close-staff-dialog" aria-label="Fermer">×</button></div>
+        <label>Nom complet<input name="name" required maxlength="100" /></label>
+        <div class="dialog-fields"><label>Email<input name="email" type="email" required maxlength="120" /></label><label>CIN<input name="cin" required maxlength="20" /></label></div>
+        <div class="dialog-fields"><label>Fonction<select name="role" required><option>Coordinateur</option><option>Gestionnaire des dons</option><option>Agent social</option><option>Bénévole</option><option>Comptable</option></select></label><label>Téléphone<input name="phone" type="tel" required maxlength="30" /></label></div>
+        <label>Statut<select name="status" required><option>Actif</option><option>Désactivé</option></select></label>
+        <div class="dialog-actions"><button type="button" class="secondary-action" id="cancel-staff">Annuler</button><button type="submit" class="primary-action">Enregistrer</button></div>
+      </form>
+    </dialog>
+    <dialog class="donation-dialog staff-details-dialog" id="staff-details" aria-labelledby="staff-details-title">
+      <div class="dialog-header"><h2 id="staff-details-title">Détails du membre</h2><button type="button" class="dialog-close" id="close-staff-details" aria-label="Fermer">×</button></div>
+      <dl id="staff-details-content"></dl>
+    </dialog>
+    <script src="personnel.js"></script>
+  </body>
+</html>

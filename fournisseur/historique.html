@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historique des bons | Solidarité</title>
+  <link rel="stylesheet" href="historique.css">
+  <script src="auth.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="validation.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile">
+      <div class="avatar">F</div>
+      <div class="profile-copy">
+        <strong>Fournisseur</strong>
+        <span>solidarité</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="validation.html">
+        <div class="brand-mark">S</div>
+        <strong>solidarite</strong>
+      </a>
+
+      <p class="sidebar-label">ESPACE FOURNISSEUR</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link" href="validation.html"><span class="nav-icon">✓</span><span>Valider un bon</span></a>
+        <a class="nav-link active" href="historique.html"><span class="nav-icon">◷</span><span>Historique des bons</span></a>
+        <a class="nav-link" href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès fournisseur</p>
+    </aside>
+
+    <main class="main-content">
+    <h2>Historique des bons</h2>
+    <p class="subtitle">Consultez les bons validés par votre établissement.</p>
+    <section class="stats">
+      <article class="stat-card"><span>Bons validés</span><strong id="stat-count">0</strong></article>
+      <article class="stat-card"><span>Valeur totale</span><strong id="stat-total">0 TND</strong></article>
+    </section>
+    <h3 class="section-title">Liste des bons validés</h3>
+    <section class="table-card">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Référence</th><th>Date</th><th>Bénéficiaire</th><th>Valeur</th><th>Statut</th></tr></thead>
+        <tbody id="voucher-rows"></tbody>
+      </table></div>
+    </section>
+    <footer>Maquette de démonstration · Données fictives</footer>
+    </main>
+  </div>
+  <script>
+    const SESSION_KEY = "solidarite-auth-session:fournisseur";
+
+    /* Fournisseur connecté : on ne liste que les bons qu'il a validés. */
+    function currentSupplierName() {
+      for (const storage of [localStorage, sessionStorage]) {
+        const serialized = storage.getItem(SESSION_KEY);
+        if (!serialized) continue;
+        try {
+          const session = JSON.parse(serialized);
+          if (Number.isFinite(session.expiresAt) && session.expiresAt > Date.now()) return session.name || "";
+        } catch {
+          /* session illisible */
+        }
+        storage.removeItem(SESSION_KEY);
+      }
+      return "";
+    }
+
+    function sameName(left, right) {
+      const normalize = (value) => String(value || "").trim().toLocaleLowerCase("fr");
+      return Boolean(right) && normalize(left) === normalize(right);
+    }
+
+    function voucherReference(voucher) {
+      return `BON-${String(voucher.id).padStart(5, "0")}`;
+    }
+
+    function displayDate(value) {
+      if (!value) return "—";
+      if (String(value).includes("/")) return value;
+      const [year, month, day] = String(value).split("-");
+      return year ? `${day}/${month}/${year}` : value;
+    }
+
+    function buildRow(cells) {
+      const row = document.createElement("tr");
+      cells.forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      });
+      return row;
+    }
+
+    /* Historique complet des bons validés par ce fournisseur. */
+    async function loadHistory() {
+      const supplierName = currentSupplierName();
+      const rows = document.getElementById("voucher-rows");
+      try {
+        const vouchers = await (await fetch("/api/vouchers")).json();
+        const used = vouchers
+          .filter((voucher) => voucher.status === "Utilisé" && sameName(voucher.validatedBy, supplierName))
+          .sort((a, b) => String(b.validatedAt || "").localeCompare(String(a.validatedAt || "")) || b.id - a.id);
+        const total = used.reduce((sum, voucher) => sum + (Number(voucher.amount) || 0), 0);
+        document.getElementById("stat-count").textContent = String(used.length);
+        document.getElementById("stat-total").textContent = `${total} TND`;
+        if (!used.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = 5;
+          cell.textContent = "Aucun bon validé pour le moment.";
+          row.append(cell);
+          rows.replaceChildren(row);
+          return;
+        }
+        rows.replaceChildren(...used.map((voucher) => buildRow([
+          voucherReference(voucher),
+          displayDate(String(voucher.validatedAt || voucher.expiryDate || "").slice(0, 10)),
+          voucher.familyName || voucher.family || "—",
+          `${voucher.amount ?? 0} TND`,
+          "Validé"
+        ])));
+      } catch (error) {
+        /* silencieux */
+      }
+    }
+
+    loadHistory();
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solidarité — Espace personnel</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="index.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile">
+      <div class="avatar">P</div>
+      <div class="profile-copy">
+        <strong>Personnel</strong>
+        <span>solidarité</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <div class="brand-mark">S</div>
+        <strong>solidarite</strong>
+      </a>
+
+      <p class="sidebar-label">ESPACE PERSONNEL</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link active" href="index.html"><span class="nav-icon">⌂</span><span>Tableau de bord</span></a>
+        <a class="nav-link" href="beneficiaires.html"><span class="nav-icon">♧</span><span>Bénéficiaires</span></a>
+        <a class="nav-link" href="donateurs.html"><span class="nav-icon">♥</span><span>Donateurs</span></a>
+        <a class="nav-link" href="dons.html"><span class="nav-icon">♔</span><span>Dons</span></a>
+        <a class="nav-link" href="distributions.html"><span class="nav-icon">⇄</span><span>Distributions</span></a>
+        <a class="nav-link" href="bons.html"><span class="nav-icon">⚿</span><span>Bons</span></a>
+        <a class="nav-link" href="evenements.html"><span class="nav-icon">◷</span><span>Événements</span></a>
+        <a class="nav-link" href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès opérationnel</p>
+    </aside>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <h1>Tableau de bord</h1>
+        <p>Vue d'ensemble des activités du jour.</p>
+      </section>
+
+      <section class="stats-grid" aria-label="Statistiques du jour">
+        <article class="stat-card">
+          <p>Dons reçus aujourd'hui</p>
+          <strong>3</strong>
+        </article>
+        <article class="stat-card">
+          <p>Distributions réalisées</p>
+          <strong>2</strong>
+        </article>
+        <article class="stat-card">
+          <p>Bons créés aujourd'hui</p>
+          <strong>3</strong>
+        </article>
+        <article class="stat-card">
+          <p>Familles accompagnées</p>
+          <strong>2</strong>
+        </article>
+      </section>
+
+      <section class="quick-section">
+        <h2>Actions rapides</h2>
+        <div class="quick-grid">
+          <button class="quick-card" data-action="Enregistrer un don" data-href="dons.html">
+            <span><strong>Enregistrer un don</strong><small>Saisir une nouvelle réception de don.</small></span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="quick-card" data-action="Enregistrer une distribution" data-href="distributions.html">
+            <span><strong>Enregistrer une distribution</strong><small>Rattacher une aide à sa famille bénéficiaire.</small></span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="quick-card" data-action="Créer un bon" data-href="bons.html">
+            <span><strong>Créer un bon</strong><small>Préparer un bon de donation nominatif.</small></span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="activity-card">
+        <div class="activity-heading">
+          <h2>Activité du jour</h2>
+          <span>Mardi 3 novembre 2026</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Heure</th>
+                <th>Activité</th>
+                <th>Référence</th>
+                <th>Détail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>11:20</td><td class="activity-name">Distribution enregistrée</td><td>DST-02602</td><td>FAM-002 · 1 colis alimentaire</td></tr>
+              <tr><td>11:05</td><td class="activity-name">Bon créé</td><td>BON-02603</td><td>FAM-003 · 80 TND</td></tr>
+              <tr><td>10:40</td><td class="activity-name">Don reçu</td><td>DON-02603</td><td>Inès Baccar · 25 vêtements</td></tr>
+              <tr><td>10:10</td><td class="activity-name">Distribution enregistrée</td><td>DST-02601</td><td>FAM-001 · Bon de 120 TND</td></tr>
+              <tr><td>09:30</td><td class="activity-name">Don reçu</td><td>DON-02602</td><td>Épicerie du Quartier · 40 colis</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">Données d'exemple · Espace personnel</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

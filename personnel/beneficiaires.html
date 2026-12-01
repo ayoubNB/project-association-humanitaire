@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des bénéficiaires — Solidarité</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+    <script src="api.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="index.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile"><div class="avatar">P</div><div class="profile-copy"><strong>Personnel</strong><span>solidarité</span></div></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">S</span><strong>solidarite</strong></a>
+      <p class="sidebar-label">ESPACE PERSONNEL</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link " href="index.html"><span class="nav-icon">⌂</span><span>Tableau de bord</span></a>
+        <a class="nav-link active" href="beneficiaires.html"><span class="nav-icon">♧</span><span>Bénéficiaires</span></a>
+        <a class="nav-link " href="donateurs.html"><span class="nav-icon">♥</span><span>Donateurs</span></a>
+        <a class="nav-link " href="dons.html"><span class="nav-icon">♔</span><span>Dons</span></a>
+        <a class="nav-link " href="distributions.html"><span class="nav-icon">⇄</span><span>Distributions</span></a>
+        <a class="nav-link " href="bons.html"><span class="nav-icon">⚿</span><span>Bons</span></a>
+        <a class="nav-link " href="evenements.html"><span class="nav-icon">◷</span><span>Événements</span></a>
+        <a class="nav-link " href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès opérationnel</p>
+    </aside>
+    <main class="main-content">
+
+      <section class="page-heading heading-with-action">
+        <div><h1>Gestion des bénéficiaires</h1><p>Consultez les familles et mettez à jour leurs informations.</p></div>
+        <button class="primary-button" id="open-family-modal" type="button">+ Ajouter un bénéficiaire</button>
+      </section>
+      <section class="stats-grid">
+        <article class="stat-card"><p>Familles enregistrées</p><strong id="family-total">8</strong></article>
+        <article class="stat-card"><p>Dossiers actifs</p><strong>6</strong></article>
+        <article class="stat-card"><p>Dossier à valider</p><strong>1</strong></article>
+        <article class="stat-card"><p>Dossier inactif</p><strong>1</strong></article>
+      </section>
+      <section class="filter-bar">
+        <label class="search-field"><span>⌕</span><input id="family-search" type="search" placeholder="Rechercher par référence famille ou nom..."></label>
+        <label class="filter-field"><span>Type d'aide</span><select id="aid-filter"><option value="">Tous</option><option>Alimentaire</option><option>Financière</option><option>Vestimentaire</option><option>Scolaire</option></select></label>
+        <label class="filter-field"><span>Statut</span><select id="family-status"><option value="">Tous</option><option>Actif</option><option>À valider</option><option>Inactif</option></select></label>
+        <button class="secondary-button reset-button" id="reset-family">⟳ &nbsp; Réinitialiser</button>
+      </section>
+      <section class="panel table-panel">
+        <h2 class="panel-title"><span class="title-icon">♧</span>Liste des bénéficiaires</h2>
+        <div class="table-wrap">
+          <table id="families-table">
+            <thead><tr><th>Référence famille</th><th>Nom complet</th><th>Téléphone</th><th>Ville</th><th>Personnes à charge</th><th>Type d'aide</th><th>Dernière aide</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr data-aid="Alimentaire" data-status="Actif"><td>FAM-001</td><td>Leila Mansouri</td><td>20 000 101</td><td>Tunis</td><td>3 personnes</td><td>Alimentaire</td><td>12/04/2025</td><td><span class="status active">● Actif</span></td><td class="actions"><button data-view="FAM-001">Voir</button><button data-edit="FAM-001">Modifier</button></td></tr>
+              <tr data-aid="Financière" data-status="Actif"><td>FAM-002</td><td>Sami Ben Salem</td><td>20 000 102</td><td>Ariana</td><td>2 personnes</td><td>Financière</td><td>10/04/2025</td><td><span class="status active">● Actif</span></td><td class="actions"><button data-view="FAM-002">Voir</button><button data-edit="FAM-002">Modifier</button></td></tr>
+              <tr data-aid="Alimentaire" data-status="Actif"><td>FAM-003</td><td>Nour Gharbi</td><td>20 000 103</td><td>Sfax</td><td>4 personnes</td><td>Alimentaire</td><td>08/04/2025</td><td><span class="status active">● Actif</span></td><td class="actions"><button data-view="FAM-003">Voir</button><button data-edit="FAM-003">Modifier</button></td></tr>
+              <tr data-aid="Vestimentaire" data-status="Actif"><td>FAM-004</td><td>Hédi Karoui</td><td>20 000 104</td><td>Sousse</td><td>1 personne</td><td>Vestimentaire</td><td>05/04/2025</td><td><span class="status active">● Actif</span></td><td class="actions"><button data-view="FAM-004">Voir</button><button data-edit="FAM-004">Modifier</button></td></tr>
+              <tr data-aid="Scolaire" data-status="À valider"><td>FAM-005</td><td>Rim Jlassi</td><td>20 000 105</td><td>Bizerte</td><td>2 personnes</td><td>Scolaire</td><td>—</td><td><span class="status pending">● À valider</span></td><td class="actions"><button data-view="FAM-005">Voir</button><button data-edit="FAM-005">Modifier</button></td></tr>
+              <tr data-aid="Alimentaire" data-status="Actif"><td>FAM-006</td><td>Walid Saïdi</td><td>20 000 106</td><td>Nabeul</td><td>3 personnes</td><td>Alimentaire</td><td>02/04/2025</td><td><span class="status active">● Actif</span></td><td class="actions"><button data-view="FAM-006">Voir</button><button data-edit="FAM-006">Modifier</button></td></tr>
+              <tr data-aid="Financière" data-status="Actif"><td>FAM-007</td><td>Asma Kacem</td><td>20 000 107</td><td>Kairouan</td><td>4 personnes</td><td>Financière</td><td>28/03/2025</td><td><span class="status active">● Actif</span></td><td class="actions"><button data-view="FAM-007">Voir</button><button data-edit="FAM-007">Modifier</button></td></tr>
+              <tr data-aid="Vestimentaire" data-status="Inactif"><td>FAM-008</td><td>Mehdi Hamdi</td><td>20 000 108</td><td>Tunis</td><td>1 personne</td><td>Vestimentaire</td><td>15/03/2025</td><td><span class="status inactive">● Inactif</span></td><td class="actions"><button data-view="FAM-008">Voir</button><button data-edit="FAM-008">Modifier</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-bottom"><span id="family-count">Affichage de 1 à 8 sur 8 bénéficiaires</span><div class="pagination" id="family-pagination"></div></div>
+      </section>
+      <dialog id="family-modal" class="modal">
+        <form id="family-form">
+          <div class="modal-heading">
+            <h2 id="family-modal-title">Ajouter un bénéficiaire</h2>
+            <button class="close-button" type="button" data-close aria-label="Fermer">×</button>
+          </div>
+          <div class="form-grid">
+            <label>Référence famille<select name="reference" required></select></label>
+            <label>Nom complet *<input name="name" required maxlength="100" placeholder="Nom et prénom"></label>
+            <label>Téléphone<input name="phone" type="tel" maxlength="30" placeholder="20 000 000"></label>
+            <label>Ville<input name="city" maxlength="80" placeholder="Ville"></label>
+            <label>Personnes à charge<input name="dependents" type="number" min="0" value="1"></label>
+            <label>Type d'aide<select name="aidType"><option>Alimentaire</option><option>Financière</option><option>Vestimentaire</option><option>Scolaire</option></select></label>
+            <label>Dernière aide<input name="lastAid" type="date"></label>
+            <label>Statut<select name="status"><option>Actif</option><option>À valider</option><option>Inactif</option></select></label>
+          </div>
+          <div class="form-grid" id="family-dependents" hidden></div>
+          <div class="modal-actions">
+            <button class="secondary-button" type="button" data-close>Annuler</button>
+            <button class="primary-button" type="submit">Enregistrer</button>
+          </div>
+        </form>
+      </dialog>
+      <footer class="page-footer">Données d'exemple · Espace personnel</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validation d'un bon | Solidarité</title>
+  <link rel="stylesheet" href="validation.css">
+  <script src="auth.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="validation.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile">
+      <div class="avatar">F</div>
+      <div class="profile-copy">
+        <strong>Fournisseur</strong>
+        <span>solidarité</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="validation.html">
+        <div class="brand-mark">S</div>
+        <strong>solidarite</strong>
+      </a>
+
+      <p class="sidebar-label">ESPACE FOURNISSEUR</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link active" href="validation.html"><span class="nav-icon">✓</span><span>Valider un bon</span></a>
+        <a class="nav-link" href="historique.html"><span class="nav-icon">◷</span><span>Historique des bons</span></a>
+        <a class="nav-link" href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès fournisseur</p>
+    </aside>
+
+    <main class="main-content">
+    <h2>Validation d'un bon</h2>
+    <p class="subtitle">Vérifiez le bon présenté par un bénéficiaire.</p>
+    <section class="panel verification-panel">
+      <h3>Saisir le code du bon</h3>
+      <form id="verifyForm" class="verify-form">
+        <input id="codeBon" type="text" placeholder="Ex. : BON-00001" aria-label="Code du bon">
+        <button type="submit">Vérifier le bon</button>
+      </form>
+      <h4 id="verificationTitle" hidden>Résultat de la vérification</h4>
+      <div class="success-message" id="verificationResult" hidden>
+        <span class="check">i</span>
+        <div><strong>Aucun bon vérifié</strong><p>Saisissez le code d'un bon puis cliquez sur « Vérifier le bon ».</p></div>
+      </div>
+    </section>
+    <h3 class="section-title">Informations du bon</h3>
+    <section class="panel voucher-panel">
+      <div class="voucher-grid">
+        <div><span>Bénéficiaire</span><strong id="voucher-family">—</strong></div>
+        <div><span>Valeur du bon</span><strong id="voucher-amount">—</strong></div>
+        <div><span>Date d'expiration</span><strong id="voucher-expiry">—</strong></div>
+        <div><span class="detail">Référence : <span id="voucher-reference">—</span></span></div>
+        <div><span class="detail">Type : <span id="voucher-type">—</span></span></div>
+      </div>
+    </section>
+    <h3 class="section-title recent-title">Historique récent des validations</h3>
+    <div id="recentValidations"></div>
+    <footer>Maquette de démonstration · Données fictives</footer>
+    </main>
+  </div>
+  <script>
+    const API = "/api";
+    const verifyForm = document.getElementById("verifyForm");
+    const codeInput = document.getElementById("codeBon");
+    const result = document.getElementById("verificationResult");
+    const resultTitle = document.getElementById("verificationTitle");
+    const recentValidations = document.getElementById("recentValidations");
+
+    const SESSION_KEY = "solidarite-auth-session:fournisseur";
+
+    /* Fournisseur connecté : les bons qu'il valide lui sont rattachés via « validatedBy ». */
+    function currentSupplierName() {
+      for (const storage of [localStorage, sessionStorage]) {
+        const serialized = storage.getItem(SESSION_KEY);
+        if (!serialized) continue;
+        try {
+          const session = JSON.parse(serialized);
+          if (Number.isFinite(session.expiresAt) && session.expiresAt > Date.now()) return session.name || "";
+        } catch {
+          /* session illisible */
+        }
+        storage.removeItem(SESSION_KEY);
+      }
+      return "";
+    }
+
+    const supplierName = currentSupplierName();
+
+    function sameName(left, right) {
+      const normalize = (value) => String(value || "").trim().toLocaleLowerCase("fr");
+      return Boolean(right) && normalize(left) === normalize(right);
+    }
+
+    /* Référence d'un bon : identique au reste du projet (ex. BON-00001). */
+    function voucherReference(voucher) {
+      return `BON-${String(voucher.id).padStart(5, "0")}`;
+    }
+
+    function displayDate(value) {
+      if (!value) return "—";
+      if (String(value).includes("/")) return value;
+      const [year, month, day] = String(value).split("-");
+      return year ? `${day}/${month}/${year}` : value;
+    }
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+
+    function setResult(type, title, message) {
+      resultTitle.hidden = false;
+      result.hidden = false;
+      result.className = type === "success" ? "success-message" : "error-message";
+      result.innerHTML = `<span class="check">${type === "success" ? "✓" : "!"}</span><div><strong>${title}</strong><p>${message}</p></div>`;
+    }
+
+    function showVoucher(voucher) {
+      setText("voucher-family", voucher.familyName || voucher.family || "—");
+      setText("voucher-amount", `${voucher.amount ?? 0} TND`);
+      setText("voucher-expiry", displayDate(voucher.expiryDate));
+      setText("voucher-reference", voucherReference(voucher));
+      setText("voucher-type", voucher.usage || "—");
+    }
+
+    async function request(path, options = {}) {
+      const response = await fetch(`${API}${path}`, {
+        headers: { "Content-Type": "application/json" },
+        ...options
+      });
+      if (!response.ok) throw new Error(`Erreur ${response.status}`);
+      const text = await response.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    function recentRow(reference, family, date) {
+      const row = document.createElement("section");
+      row.className = "panel recent-row";
+      [reference, family, date].forEach((value) => {
+        const cell = document.createElement("span");
+        cell.textContent = value;
+        row.append(cell);
+      });
+      const badge = document.createElement("span");
+      badge.className = "status";
+      badge.textContent = "Validé";
+      row.append(badge);
+      return row;
+    }
+
+    /* Historique : 3 derniers bons validés par ce fournisseur, du plus récent au plus ancien. */
+    async function loadRecentValidations() {
+      try {
+        const vouchers = await request("/vouchers");
+        const used = vouchers
+          .filter((voucher) => voucher.status === "Utilisé" && sameName(voucher.validatedBy, supplierName))
+          .sort((a, b) => String(b.validatedAt || "").localeCompare(String(a.validatedAt || "")) || b.id - a.id)
+          .slice(0, 3);
+        if (!used.length) {
+          const row = document.createElement("section");
+          row.className = "panel recent-row";
+          const cell = document.createElement("span");
+          cell.textContent = "Aucune validation enregistrée.";
+          row.append(cell);
+          recentValidations.replaceChildren(row);
+          return;
+        }
+        recentValidations.replaceChildren(...used.map((voucher) => recentRow(
+          voucherReference(voucher),
+          voucher.familyName || voucher.family || "—",
+          displayDate(String(voucher.validatedAt || voucher.expiryDate || "").slice(0, 10))
+        )));
+      } catch (error) {
+        /* L'historique est secondaire : on n'affiche pas d'erreur bloquante. */
+      }
+    }
+
+    async function verifyCode() {
+      const code = codeInput.value.trim().toUpperCase();
+      if (!code) {
+        setResult("error", "Code manquant", "Veuillez saisir le code du bon à vérifier.");
+        return;
+      }
+
+      try {
+        const vouchers = await request("/vouchers");
+        const voucher = vouchers.find((item) => voucherReference(item) === code);
+        if (!voucher) {
+          setResult("error", "Bon introuvable", "Aucun bon ne correspond à ce code.");
+          return;
+        }
+
+        showVoucher(voucher);
+
+        /* Bon déjà utilisé : on refuse. */
+        if (voucher.status === "Utilisé") {
+          setResult("error", "Bon déjà utilisé", "Ce bon a déjà été utilisé et ne peut plus être validé.");
+          return;
+        }
+
+        /* Bon encore actif : on le marque comme utilisé. */
+        await request(`/vouchers/${voucher.id}`, {
+          method: "PUT",
+          body: JSON.stringify({ ...voucher, status: "Utilisé", validatedBy: supplierName })
+        });
+        showVoucher({ ...voucher, status: "Utilisé" });
+        setResult("success", "Bon utilisé avec succès", `Le bon ${code} a été validé et marqué comme utilisé.`);
+        loadRecentValidations();
+      } catch (error) {
+        setResult("error", "Erreur", `La vérification a échoué : ${error.message}`);
+      }
+    }
+
+    verifyForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      verifyCode();
+    });
+
+    loadRecentValidations();
+  </script>
+</body>
+</html>

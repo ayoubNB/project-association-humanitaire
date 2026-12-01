@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon profil | Solidarité</title>
+  <link rel="stylesheet" href="profil.css">
+  <script src="auth.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="validation.html">
+      solidarité
+      <small>Pour une communauté plus solidaire</small>
+    </a>
+    <div class="profile">
+      <div class="avatar">F</div>
+      <div class="profile-copy">
+        <strong>Fournisseur</strong>
+        <span>solidarité</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="validation.html">
+        <div class="brand-mark">S</div>
+        <strong>solidarite</strong>
+      </a>
+
+      <p class="sidebar-label">ESPACE FOURNISSEUR</p>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link" href="validation.html"><span class="nav-icon">✓</span><span>Valider un bon</span></a>
+        <a class="nav-link" href="historique.html"><span class="nav-icon">◷</span><span>Historique des bons</span></a>
+        <a class="nav-link active" href="profil.html"><span class="nav-icon">☺</span><span>Mon profil</span></a>
+      </nav>
+      <p class="sidebar-footer">Accès fournisseur</p>
+    </aside>
+
+    <main class="main-content">
+    <h2>Mon profil</h2>
+    <p class="subtitle">Consultez les informations de votre établissement.</p>
+    <section class="profile-card">
+      <h3>Informations du fournisseur</h3>
+      <form class="profile-form" id="profileForm">
+        <label>Nom du magasin<input id="profile-name" type="text" readonly></label>
+        <label>Catégorie<input id="profile-category" type="text" readonly></label>
+        <label>Matricule fiscal<input id="profile-taxId" type="text" readonly></label>
+        <label>Téléphone<input id="profile-phone" type="tel" readonly></label>
+        <label>Email<input id="profile-email" type="email" readonly></label>
+        <label>Adresse<input id="profile-address" type="text" readonly></label>
+        <label>Statut<input id="profile-status" type="text" readonly></label>
+      </form>
+    </section>
+    <section class="profile-card">
+      <h3>Changer le mot de passe</h3>
+      <form class="profile-form" id="passwordForm">
+        <label>Mot de passe actuel<input id="current-password" type="password" required></label>
+        <label>Nouveau mot de passe<input id="new-password" type="password" required></label>
+        <label>Confirmer le nouveau mot de passe<input id="confirm-password" type="password" required></label>
+        <button type="submit">Changer le mot de passe</button>
+      </form>
+      <p class="form-message" id="password-message"></p>
+    </section>
+    <footer>Maquette de démonstration · Données fictives</footer>
+    </main>
+  </div>
+  <script>
+    const SESSION_KEY = "solidarite-auth-session:fournisseur";
+
+    function currentSession() {
+      for (const storage of [localStorage, sessionStorage]) {
+        const serialized = storage.getItem(SESSION_KEY);
+        if (!serialized) continue;
+        try {
+          const session = JSON.parse(serialized);
+          if (Number.isFinite(session.expiresAt) && session.expiresAt > Date.now()) return session;
+        } catch {
+          /* session illisible */
+        }
+        storage.removeItem(SESSION_KEY);
+      }
+      return null;
+    }
+
+    function setField(id, value) {
+      document.getElementById(id).value = value === null || value === undefined || value === "" ? "—" : value;
+    }
+
+    /* Profil en lecture seule : toutes les informations du fournisseur connecté. */
+    async function loadProfile() {
+      const session = currentSession();
+      if (!session) return;
+      try {
+        const suppliers = await (await fetch("/api/suppliers")).json();
+        const supplier = suppliers.find((item) => String(item.id) === String(session.id));
+        if (!supplier) return;
+        setField("profile-name", supplier.name);
+        setField("profile-category", supplier.category);
+        setField("profile-taxId", supplier.taxId);
+        setField("profile-phone", supplier.phone);
+        setField("profile-email", supplier.email);
+        setField("profile-address", supplier.address);
+        setField("profile-status", supplier.status);
+      } catch (error) {
+        /* silencieux */
+      }
+    }
+
+    /* Changement de mot de passe du fournisseur connecté. */
+    function setupPasswordForm(session) {
+      const form = document.getElementById("passwordForm");
+      if (!form) return;
+      const message = document.getElementById("password-message");
+
+      function showMessage(text, isError) {
+        if (!message) return;
+        message.textContent = text || "";
+        message.classList.toggle("error", Boolean(isError));
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const current = document.getElementById("current-password");
+        const next = document.getElementById("new-password");
+        const confirm = document.getElementById("confirm-password");
+
+        showMessage("");
+        if ((next.value || "").trim().length < 4) {
+          showMessage("Le nouveau mot de passe doit contenir au moins 4 caractères.", true);
+          return;
+        }
+        if (next.value !== confirm.value) {
+          showMessage("Les deux mots de passe ne correspondent pas.", true);
+          return;
+        }
+        try {
+          const response = await fetch(`/api/suppliers/${session.id}/password`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ currentPassword: current.value, newPassword: next.value })
+          });
+          if (!response.ok) {
+            let detail = "";
+            try {
+              detail = (await response.json()).error;
+            } catch {
+              detail = "";
+            }
+            throw new Error(detail || `Erreur ${response.status}`);
+          }
+          form.reset();
+          showMessage("Mot de passe mis à jour.");
+        } catch (error) {
+          showMessage(error.message, true);
+        }
+      });
+    }
+
+    const session = currentSession();
+    loadProfile();
+    if (session) setupPasswordForm(session);
+  </script>
+</body>
+</html>
